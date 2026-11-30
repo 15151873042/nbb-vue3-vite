@@ -2,16 +2,21 @@
   "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
   "exclude": ["src/**/__tests__/*"],
   "compilerOptions": {
-    // Extra safety for array and object lookups, but may have false positives.
+    // arr[0]、obj[key] 这类索引访问的类型会自动带上 undefined，
+    // 逼你显式处理"取不到"的情况；代价是部分代码要补判空。
     "noUncheckedIndexedAccess": true,
 
-    // Path mapping for cleaner imports.
+    // 允许 import JSON 文件（不开会报 TS2732），
+    // 例如 main.ts 里从 ../package.json 导入 version。
+    "resolveJsonModule": true,
+
+    // @ 指向 src/，避免满屏 ../../ 相对路径。
+    // 需与 vite.config.ts 的 resolve.alias 保持一致，否则运行时解析不到。
     "paths": {
       "@/*": ["./src/*"]
     },
 
-    // `vue-tsc --build` produces a .tsbuildinfo file for incremental type-checking.
-    // Specified here to keep it out of the root directory.
+    // 增量类型检查的缓存文件，扔进 node_modules/.tmp 免得弄脏根目录。
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
   }
 }
