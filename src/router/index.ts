@@ -1,4 +1,5 @@
 import {createRouter, createWebHistory} from 'vue-router'
+import {App} from "vue";
 
 const router = createRouter({
   history: createWebHistory(),
@@ -45,7 +46,15 @@ const router = createRouter({
         }
       ]
     },
+    {
+      path: '/pinia',
+      component: () => import('../views/Pinia.vue')
+    },
   ]
 })
+
+export const setupRouter = (app: App<Element>) => {
+  app.use(router);
+}
 
 export default router
