@@ -50,6 +50,17 @@ const router = createRouter({
       path: '/pinia',
       component: () => import('../views/Pinia.vue')
     },
+    {
+      path: '/component-communication',
+      meta: {
+        description: '组件通信'
+      },
+      component: () => import('../views/component-communication/Index.vue')
+    },
+    {
+      path: '/slot',
+      component: () => import('../views/slots/Index.vue')
+    },
   ]
 })
 

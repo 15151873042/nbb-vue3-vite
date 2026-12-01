@@ -1,0 +1,25 @@
+<template>
+  <div style="background-color: lightpink; padding-bottom:10px">
+    <p>我是父组件</p>
+    <p v-show="toy">收到儿子的礼物是：{{ toy }}</p>
+    <Son @send-toy="handleSendToy"/>
+  </div>
+</template>
+
+
+<script setup lang="ts">
+import Son from "./Son.vue";
+import {ref} from "vue";
+
+
+let toy = ref('')
+
+const handleSendToy = (value: string) => {
+  toy.value = value
+}
+
+</script>
+
+<style scoped>
+
+</style>
