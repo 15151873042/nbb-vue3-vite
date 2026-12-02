@@ -5,6 +5,14 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
+      path: '/',
+      name: 'index',
+      component: () => import('../views/Index.vue'),
+      meta: {
+        description: '首页'
+      }
+    },
+    {
       path: '/sse',
       name: 'SSE',
       meta: {
@@ -37,11 +45,13 @@ const router = createRouter({
       component: () => import('../views/keepAlive/KeepAlive.vue'),
       children: [
         {
-          path: 'a',
+          path: '/a',
+          name: 'keepAliveA',
           component: () => import('../views/keepAlive/A.vue')
         },
         {
-          path: 'b',
+          path: '/b',
+          name: 'keepAliveB',
           component: () => import('../views/keepAlive/B.vue')
         }
       ]

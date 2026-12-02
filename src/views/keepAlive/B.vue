@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-  defineOptions({name: 'KeepAliveB'})
+  defineOptions({name: 'KeepAliveViewB'})
 </script>
 
 <style scoped>

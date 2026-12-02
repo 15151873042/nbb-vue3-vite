@@ -5,7 +5,7 @@
 <script setup lang="ts">
 import {onActivated, onDeactivated, onMounted, onUnmounted} from "vue";
 
-  defineOptions({name: 'KeepAliveA'})
+  defineOptions({name: 'KeepAliveViewA'})
 
   onMounted(() => {
   console.log('KeepAliveA onMounted')

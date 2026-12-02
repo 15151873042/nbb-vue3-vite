@@ -8,10 +8,10 @@
 
 
   <el-divider>keepAlive结合路由示例</el-divider>
-  <el-button @click="handlePush('/keepAlive/a')">去keepAliveA页面</el-button>
-  <el-button @click="handlePush('/keepAlive/b')">去keepAliveB页面</el-button>
+  <el-button @click="handlePush('keepAliveA')">去keepAliveA页面</el-button>
+  <el-button @click="handlePush('keepAliveB')">去keepAliveB页面</el-button>
   <router-view v-slot="{ Component }">
-    <KeepAlive :include="['KeepAliveA']">
+    <KeepAlive :include="['KeepAliveViewA']">
       <component :is="Component"/>
     </KeepAlive>
   </router-view>
@@ -24,14 +24,14 @@ import ComponentB from "@/component/ComponentB.vue";
 import {ref} from "vue";
 import {useRouter} from "vue-router";
 
-defineOptions({name: 'KeepAlive'})
+defineOptions({name: 'KeepAliveView'})
 
   const showComponentA = ref(true)
 
   const router = useRouter()
 
-  const handlePush = (str: string) => {
-    router.push({path: str})
+  const handlePush = (routerName: string) => {
+    router.push({name: routerName})
 
   }
 </script>
