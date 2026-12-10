@@ -10,12 +10,12 @@
   defineOptions({name: 'AsyncComponent'})
 
   const ComponentA = defineAsyncComponent(() => {
-    return import('@/component/ComponentA.vue')
+    return import('@/components/ComponentA.vue')
   })
 
 
   let ComponentB
-  const modules = import.meta.glob('/src/component/*vue')
+  const modules = import.meta.glob('/src/components/*vue')
   for (const path in modules) {
     if (path.includes('B')) {
         ComponentB = defineAsyncComponent(modules[path]);

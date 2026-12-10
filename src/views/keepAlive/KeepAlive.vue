@@ -19,8 +19,8 @@
 </template>
 
 <script setup lang="ts">
-import ComponentA from "@/component/ComponentA.vue";
-import ComponentB from "@/component/ComponentB.vue";
+import ComponentA from "@/components/ComponentA.vue";
+import ComponentB from "@/components/ComponentB.vue";
 import {ref} from "vue";
 import {useRouter} from "vue-router";
 

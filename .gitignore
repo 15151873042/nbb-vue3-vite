@@ -37,3 +37,7 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+
+# unplugin-auto-import 等生成的类型声明文件（可随 dev/build 重新生成）
+auto-*.d.ts

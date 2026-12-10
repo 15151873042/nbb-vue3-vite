@@ -71,6 +71,10 @@ const router = createRouter({
       path: '/slot',
       component: () => import('../views/slots/Index.vue')
     },
+    {
+      path: '/unplugin-xxx',
+      component: () => import('../views/unplugin.vue')
+    },
   ]
 })
 

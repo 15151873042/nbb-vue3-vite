@@ -1,8 +1,5 @@
 import {createApp} from 'vue'
 
-import ElementPlus from 'element-plus'
-import 'element-plus/dist/index.css'
-
 import App from './App.vue'
 import { version } from '../package.json'
 import {setupStore} from "@/store";
@@ -11,8 +8,6 @@ const app =createApp(App)
 
 setupRouter(app)
 setupStore(app)
-
-app.use(ElementPlus)
 
 app.mount('#app')
 
