@@ -75,6 +75,10 @@ const router = createRouter({
       path: '/unplugin-xxx',
       component: () => import('../views/unplugin.vue')
     },
+    {
+      path: '/useVue',
+      component: () => import('../views/UseVue.vue')
+    },
   ]
 })
 
